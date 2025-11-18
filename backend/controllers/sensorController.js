@@ -1,4 +1,4 @@
-import { connectDB } from "../config/connect";
+import { connectDB } from "../config/connect.js";
 
 const getSensorData = async (req, res) => {
     try {

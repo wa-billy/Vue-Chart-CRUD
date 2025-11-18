@@ -1,9 +1,9 @@
 import express from 'express'
 import 'dotenv/config'
 import cors from 'cors'
-import sensorRouter from './routes/sensorRoute'
-import { connectDB, testConnection } from './config/connect'
-import initDB from './config/create'
+import sensorRouter from './routes/sensorRoute.js'
+import { connectDB, testConnection } from './config/connect.js'
+import initDB from './config/create.js'
 
 const port = process.env.PORT
 const app = express()
@@ -14,13 +14,13 @@ app.use(express.json())
 app.use('/api', sensorRouter)
 
 
-app.use('*', (req, res) => {
-    res.status(404).json({
-        success: false,
-        message: 'Endpoint Not Found!!?',
-        requestedUrl: req.originalUrl
-    })
-})
+// app.all('*', (req, res) => {
+//     res.status(404).json({
+//         success: false,
+//         message: 'Endpoint Not Found!!?',
+//         requestedUrl: req.originalUrl
+//     })
+// })
 
 process.on('SIGTERM', () => {
     console.log('SIGTERM received, shutting down gracefully!');
@@ -73,9 +73,8 @@ const startServer = async () => {
 
 const connectWithRetry = async () => {
     try {
-        const connection = connectDB.getConnection()
+        const connection = await connectDB.getConnection()
         console.log('Connected to MYSQL');
-        connection.release()
         startServer()
         
     } catch (error) {

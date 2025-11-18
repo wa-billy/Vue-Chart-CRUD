@@ -201,7 +201,7 @@ const fetchInitialData = async () => {
     if (response.data.success) {
       sensorData.value = response.data.data
       isConnected = true
-      updateLastUpdatetime()
+      updateLastUpdateTime()
     }
   } catch (error) {
     console.error('Failed to fetch initial data:', error);
@@ -231,7 +231,7 @@ const fetchLatestData = async () => {
         }
 
         isConnected.value = true
-        updateLastUpdatetime()
+        updateLastUpdateTime()
       }
     }
   } catch (error) {

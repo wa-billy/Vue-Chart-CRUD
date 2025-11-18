@@ -1,4 +1,4 @@
-import { connectDB } from "./connect";
+import { connectDB } from "./connect.js";
 
 const initDB = async () => {
     try {

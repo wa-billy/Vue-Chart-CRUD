@@ -1,0 +1,32 @@
+services:
+  backend:
+    image: node:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=database
+      - DB_USER=root
+      - DB_PASSWORD=123456
+      - DB_NAME=sensor_db
+      - DB_PORT=3306
+
+  database:
+    image: mariadb:latest
+    ports:
+      - "3306:3306"
+    volumes:
+      - sensor_data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=sensor_db
+
+  adminer: 
+    image: adminer:latest
+    ports:
+      - "8080:8080"
+    links:
+      - database:mariadb
+
+volumes:
+  sensor_data:
+
